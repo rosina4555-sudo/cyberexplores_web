@@ -1,0 +1,11 @@
+{
+  "project": "/home/emmanuel/Desktop/cyberexplores",
+  "signals": [
+    {"file": "package.json:1-21", "finding": "fresh scaffold, kept: Vite 8, Vue 3.5, vue-router 4.6, tailwindcss 4.3 + @tailwindcss/vite; introduced: Hallmark tokens.css/base.css, publication routes"},
+    {"file": "vite.config.js:5-8", "finding": "plugins tailwindcss(), vue()"},
+    {"file": "src/style.css:1", "finding": "was @import 'tailwindcss'; only; becomes stamp + tailwind + tokens + base, append-only imports"},
+    {"file": "src/router/index.js:5-17", "finding": "kept: createRouter/createWebHistory; introduced: article, category, search, admin routes"},
+    {"file": "index.html:7", "finding": "title cyberexplores; becomes publication title + meta + font links"},
+    {"design_md": false, "brand_spec": false, "together_api_key": false, "inspo_mcp": false}
+  ]
+}

@@ -40,9 +40,9 @@ const rows = computed(() => {
         <tbody>
           <tr v-for="s in rows" :key="s.email">
             <td>{{ s.email }}</td>
-            <td>{{ s.section }}</td>
-            <td><span class="chip">{{ s.state }}</span></td>
-            <td class="num"><time :datetime="s.since">{{ s.since }}</time></td>
+            <td data-label="Section">{{ s.section }}</td>
+            <td data-label="State"><span class="chip">{{ s.state }}</span></td>
+            <td class="num" data-label="Since"><time :datetime="s.since">{{ s.since }}</time></td>
           </tr>
         </tbody>
       </table>

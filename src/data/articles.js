@@ -120,7 +120,7 @@ export const articles = [
   {
     slug: 'electricians-not-coders',
     title: 'AI\u2019s new hires are electricians, not coders',
-    deck: 'Rack work is giving way to grid work as models chase power.',
+    deck: 'Rack work is giving way to grid work.',
     category: 'technology',
     author: 'Amara Osei',
     date: '2026-11-27',
@@ -128,7 +128,7 @@ export const articles = [
     updated: '27 November 2026',
     readMin: 6,
     image: 'technicians',
-    caption: 'Technicians patch cabling in a data centre hall.',
+    caption: 'Cabling work in a data centre hall.',
     lead: true,
     body: [
       { type: 'p', text: 'The busiest hiring desk inside the country\u2019s largest data centre belongs to the electrical team. Facilities managers say the shift started quietly, when rack densities stopped matching the drawings the buildings were permitted on.' },
@@ -144,7 +144,7 @@ export const articles = [
   },
   {
     slug: 'shared-rails-cut-fees',
-    title: 'Fintechs share the rails and cut the fees',
+    title: 'Fintechs share the rails and cut fees',
     deck: 'Three operators agreed to settle through one switch this month.',
     category: 'africa-tech',
     author: 'Daniel Okoye',
@@ -195,7 +195,7 @@ export const articles = [
   },
   {
     slug: 'heat-back-to-grid',
-    title: 'Data centres send their heat back to the grid',
+    title: 'Data centres send heat back to the grid',
     deck: 'Two pilots pipe warm coolant into district heating.',
     category: 'technology',
     author: 'Lena Brandt',
@@ -263,7 +263,7 @@ export const articles = [
   },
   {
     slug: 'first-model-audit-rules',
-    title: 'Regulators publish the first model audit rules',
+    title: 'Regulators publish model audit rules',
     deck: 'Auditors will test training data, not just outputs.',
     category: 'business',
     author: 'Lena Brandt',
@@ -288,11 +288,11 @@ export const articles = [
     dateLabel: 'Sunday, 22 November 2026',
     readMin: 4,
     image: 'fisher',
-    caption: 'A fisherman prepares his net before the morning run.',
+    caption: 'A fisherman mends a net.',
     body: [
-      { type: 'p', text: 'A shared terminal on the beach has given a fishing cooperative weather data, market prices and a phone line that works past the headland.' },
-      { type: 'p', text: 'The cooperative splits the monthly fee across the fleet, which works out below what crews used to pay for a single satellite call ashore.' },
-      { type: 'p', text: 'Local operators want the capacity built into the harbour, not the hill, so the connection survives the storms that damage the mast.' },
+      { type: 'p', text: 'A beach terminal gives a fishing cooperative weather data, prices and a phone line past the headland.' },
+      { type: 'p', text: 'The cooperative splits the fee across the fleet, under the cost of a satellite call ashore.' },
+      { type: 'p', text: 'Operators want the capacity in the harbour, not the hill, so mast storms leave it up.' },
     ],
   },
   {
@@ -313,7 +313,7 @@ export const articles = [
   },
   {
     slug: 'indie-trades-licences',
-    title: 'Indie developers trade licences for subscriptions',
+    title: 'Indie devs trade licences for subscriptions',
     deck: 'One-off purchases give way to small recurring plans.',
     category: 'software',
     author: 'Priya Raman',
@@ -401,7 +401,6 @@ export const articles = [
 export const tickerSlugs = [
   'meters-forecast-grid',
   'first-model-audit-rules',
-  'low-orbit-reaches-coast',
 ]
 
 export const mostReadSlugs = [

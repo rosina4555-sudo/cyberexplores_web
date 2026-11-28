@@ -23,6 +23,7 @@ const links = [
         <span>Technology news, reported plainly</span>
       </div>
     </div>
+    <hr class="rule-double" />
 
     <div class="container masthead">
       <RouterLink class="masthead__word" to="/" aria-label="CyberExplores, home">CYBEREXPLORES</RouterLink>

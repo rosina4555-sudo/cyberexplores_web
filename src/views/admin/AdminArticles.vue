@@ -17,6 +17,8 @@ const rows = computed(() => {
     : articles.filter((a) => statuses[a.slug] === filter.value)
   return list.map((a) => ({ ...a, status: statuses[a.slug], section: categoryOf(a)?.name }))
 })
+
+const filterLabel = computed(() => filter.value.toLowerCase())
 </script>
 
 <template>
@@ -63,16 +65,16 @@ const rows = computed(() => {
         <tbody>
           <tr v-for="a in rows" :key="a.slug">
             <td><RouterLink :to="`/article/${a.slug}`">{{ a.title }}</RouterLink></td>
-            <td>{{ a.section }}</td>
-            <td>{{ a.author }}</td>
-            <td><span class="chip" :class="`chip--${a.status.toLowerCase()}`">{{ a.status }}</span></td>
-            <td class="num"><time :datetime="a.date">{{ a.date }}</time></td>
+            <td data-label="Section">{{ a.section }}</td>
+            <td data-label="Author">{{ a.author }}</td>
+            <td data-label="Status"><span class="chip" :class="`chip--${a.status.toLowerCase()}`">{{ a.status }}</span></td>
+            <td class="num" data-label="Dated"><time :datetime="a.date">{{ a.date }}</time></td>
           </tr>
         </tbody>
       </table>
 
       <div v-else class="empty-state">
-        <h2>No {{ filter.toLowerCase() }} articles</h2>
+        <h2>No {{ filterLabel }} articles</h2>
         <p>Nothing sits in that state right now. Switch the filter, or start a new piece.</p>
         <RouterLink class="btn btn--secondary" to="/admin/compose">Compose an article</RouterLink>
       </div>

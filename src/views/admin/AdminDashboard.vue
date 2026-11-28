@@ -39,7 +39,7 @@ const recent = computed(() => articles.slice(0, 5))
       </div>
     </div>
 
-    <h2 class="section-label">Recent on the desk</h2>
+    <h2 class="section-head">Recent on the desk</h2>
     <div class="admin-table-wrap">
       <table>
         <thead>
@@ -53,9 +53,9 @@ const recent = computed(() => articles.slice(0, 5))
         <tbody>
           <tr v-for="a in recent" :key="a.slug">
             <td><RouterLink :to="`/article/${a.slug}`">{{ a.title }}</RouterLink></td>
-            <td>{{ categoryOf(a)?.name }}</td>
-            <td><span class="chip" :class="`chip--${statuses[a.slug].toLowerCase()}`">{{ statuses[a.slug] }}</span></td>
-            <td class="num"><time :datetime="a.date">{{ a.date }}</time></td>
+            <td data-label="Section">{{ categoryOf(a)?.name }}</td>
+            <td data-label="Status"><span class="chip" :class="`chip--${statuses[a.slug].toLowerCase()}`">{{ statuses[a.slug] }}</span></td>
+            <td class="num" data-label="Dated"><time :datetime="a.date">{{ a.date }}</time></td>
           </tr>
         </tbody>
       </table>

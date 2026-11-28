@@ -29,13 +29,18 @@ function loadMore() {
     <main id="main">
       <template v-if="category">
         <div class="container page-head">
-          <nav class="crumbs" aria-label="Breadcrumb">
-            <RouterLink to="/">Home</RouterLink>
-            <span aria-hidden="true">/</span>
-            <span>{{ category.name }}</span>
-          </nav>
-          <h1>{{ category.name }}</h1>
-          <p class="page-head__intro">{{ category.intro }}</p>
+          <div class="page-head__inner">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <RouterLink to="/">Home</RouterLink>
+              <span aria-hidden="true">/</span>
+              <span>{{ category.name }}</span>
+            </nav>
+            <h1>{{ category.name }}</h1>
+            <p class="page-head__intro">{{ category.intro }}</p>
+            <nav class="section-bar" aria-label="All sections">
+              <RouterLink v-for="c in categories" :key="c.slug" :to="`/category/${c.slug}`">{{ c.name }}</RouterLink>
+            </nav>
+          </div>
         </div>
 
         <section class="section container" aria-labelledby="featured-head">
@@ -50,7 +55,6 @@ function loadMore() {
               sizes="(min-width: 60rem) 50vw, 100vw"
             />
             <div class="cat-feature__text">
-              <div class="meta"><span>Featured</span></div>
               <h2 id="featured-head">
                 <RouterLink :to="`/article/${featured.slug}`">{{ featured.title }}</RouterLink>
               </h2>
@@ -65,30 +69,32 @@ function loadMore() {
         </section>
 
         <section class="section container" aria-labelledby="list-head">
-          <hr class="rule-double" />
-          <h2 id="list-head" class="section-label">More in {{ category.name }}</h2>
-          <ul class="story-rows">
-            <li v-for="a in visible" :key="a.slug">
-              <RouterLink class="story-row" :to="`/article/${a.slug}`">
-                <span class="story-row__title">{{ a.title }}</span>
-                <time class="story-row__date agate" :datetime="a.date">{{ a.dateLabel.split(', ')[1] }}</time>
-              </RouterLink>
-            </li>
-          </ul>
-          <div v-if="hidden > 0" class="load-more">
-            <button class="btn btn--secondary" type="button" @click="loadMore">
-              Load {{ Math.min(2, hidden) }} more
-            </button>
+          <div class="list-wrap">
+            <hr class="rule-double" />
+            <h2 id="list-head" class="section-head">More in {{ category.name }}</h2>
+            <ul class="story-rows">
+              <li v-for="a in visible" :key="a.slug">
+                <RouterLink class="story-row" :to="`/article/${a.slug}`">
+                  <span class="story-row__title">{{ a.title }}</span>
+                  <time class="story-row__date agate" :datetime="a.date">{{ a.dateLabel.split(', ')[1] }}</time>
+                </RouterLink>
+              </li>
+            </ul>
+            <div v-if="hidden > 0" class="load-more">
+              <button class="btn btn--secondary" type="button" @click="loadMore">
+                Load {{ Math.min(2, hidden) }} more
+              </button>
+            </div>
+            <p v-else-if="rest.length" class="list-end">
+              That is every story in {{ category.name }} this week.
+            </p>
           </div>
-          <p v-else-if="rest.length" class="list-end">
-            That is every story in {{ category.name }} this week.
-          </p>
         </section>
 
         <section id="newsletter" class="band-ink" aria-labelledby="news-head">
           <div class="container band-ink__grid">
             <div class="band-ink__text">
-              <h2 id="news-head" class="section-label">The morning briefing</h2>
+              <h2 id="news-head" class="section-head">The morning briefing</h2>
               <p>One email with the day’s lead story and three you missed. No pitch, no list rental.</p>
             </div>
             <NewsletterBand class="band-ink__form" />

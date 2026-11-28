@@ -71,6 +71,10 @@ function onTabKeydown(event, index) {
           <div class="hero__text">
             <h1 id="lead-head">{{ lead.title }}</h1>
             <p class="hero__deck">{{ lead.deck }}</p>
+            <div class="meta">
+              <span>By {{ lead.author }}</span>
+              <time class="agate" :datetime="lead.date">{{ lead.dateLabel.split(', ')[1] }}</time>
+            </div>
             <div>
               <RouterLink class="btn" :to="`/article/${lead.slug}`">Read the story</RouterLink>
             </div>
@@ -91,7 +95,7 @@ function onTabKeydown(event, index) {
       <section class="section container" aria-labelledby="latest-head">
         <div class="front-grid">
           <div class="latest">
-            <h2 id="latest-head" class="section-label">Latest</h2>
+            <h2 id="latest-head" class="section-head">Latest</h2>
             <div>
               <article
                 v-for="a in latest"
@@ -107,18 +111,18 @@ function onTabKeydown(event, index) {
                   sizes="(min-width: 60rem) 112px, 96px"
                 />
                 <div class="card-compact__body">
+                  <h3><RouterLink :to="`/article/${a.slug}`">{{ a.title }}</RouterLink></h3>
                   <div class="meta">
                     <span>{{ categoryOf(a)?.name }}</span>
                     <time class="agate" :datetime="a.date">{{ a.dateLabel.split(', ')[1] }}</time>
                   </div>
-                  <h3><RouterLink :to="`/article/${a.slug}`">{{ a.title }}</RouterLink></h3>
                 </div>
               </article>
             </div>
           </div>
 
           <aside class="most" aria-labelledby="most-head">
-            <h2 id="most-head" class="section-label">Most read</h2>
+            <h2 id="most-head" class="section-head">Most read</h2>
             <ol>
               <li v-for="a in mostRead" :key="a.slug">
                 <RouterLink :to="`/article/${a.slug}`">{{ a.title }}</RouterLink>
@@ -158,7 +162,7 @@ function onTabKeydown(event, index) {
 
       <!-- Sections switcher -->
       <section class="section container" aria-labelledby="sections-head">
-        <h2 id="sections-head" class="section-label">Across the sections</h2>
+        <h2 id="sections-head" class="section-head">Across the sections</h2>
         <div data-switch>
           <div class="switch__tabs" role="tablist" aria-label="Sections">
             <button
@@ -193,10 +197,9 @@ function onTabKeydown(event, index) {
                   :alt="p.lead.title"
                   sizes="(min-width: 60rem) 40vw, 100vw"
                 />
-                <div class="meta"><span>{{ p.label }}</span></div>
                 <h3><RouterLink :to="`/article/${p.lead.slug}`">{{ p.lead.title }}</RouterLink></h3>
-              </article>
-            </div>
+                <div class="meta"><span>{{ p.label }}</span></div>
+              </article>            </div>
             <ul class="story-rows panel__list">
               <li v-for="a in p.rest" :key="a.slug">
                 <RouterLink class="story-row" :to="`/article/${a.slug}`">
@@ -213,7 +216,7 @@ function onTabKeydown(event, index) {
       <section id="newsletter" class="band-ink" aria-labelledby="news-head">
         <div class="container band-ink__grid">
           <div class="band-ink__text">
-            <h2 id="news-head" class="section-label">The morning briefing</h2>
+            <h2 id="news-head" class="section-head">The morning briefing</h2>
             <p>One email with the day’s lead story and three you missed. No pitch, no list rental.</p>
           </div>
           <NewsletterBand class="band-ink__form" />

@@ -51,19 +51,21 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="loop" class="ticker" data-loop :class="{ 'is-running': running }">
-    <span class="ticker__label">Breaking</span>
-    <div class="ticker__viewport">
-      <div class="ticker__track">
-        <span v-for="item in items" :key="item.slug" class="ticker__item">
-          <RouterLink :to="`/article/${item.slug}`">{{ item.title }}</RouterLink>
-        </span>
-        <span v-for="item in items" :key="`${item.slug}-dup`" class="ticker__item" aria-hidden="true">
-          <RouterLink :to="`/article/${item.slug}`" tabindex="-1">{{ item.title }}</RouterLink>
-        </span>
+    <div class="container ticker__row">
+      <span class="ticker__label">Breaking</span>
+      <div class="ticker__viewport">
+        <div class="ticker__track">
+          <span v-for="item in items" :key="item.slug" class="ticker__item">
+            <RouterLink :to="`/article/${item.slug}`">{{ item.title }}</RouterLink>
+          </span>
+          <span v-for="item in items" :key="`${item.slug}-dup`" class="ticker__item" aria-hidden="true">
+            <RouterLink :to="`/article/${item.slug}`" tabindex="-1">{{ item.title }}</RouterLink>
+          </span>
+        </div>
       </div>
+      <button class="ticker__toggle" type="button" data-loop-toggle @click="onToggle">
+        {{ held ? 'Play' : 'Pause' }}
+      </button>
     </div>
-    <button class="ticker__toggle" type="button" data-loop-toggle @click="onToggle">
-      {{ held ? 'Play' : 'Pause' }}
-    </button>
   </div>
 </template>

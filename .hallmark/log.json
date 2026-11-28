@@ -1,0 +1,43 @@
+[
+ {
+  "mode": "build",
+  "shape": "Marquee Hero",
+  "theme": "Newsprint",
+  "axes": "light/slab-serif/warm",
+  "hero": "broadsheet lead (Poster swapped: the theme sets type off photographs)",
+  "nav": "masthead",
+  "footer": "statement",
+  "imagery": "photographs, library 13, mono",
+  "photos": [
+   "technicians",
+   "aisle",
+   "soldering",
+   "keyboard",
+   "solar",
+   "coworking",
+   "fisher",
+   "phone",
+   "library",
+   "racks",
+   "orbit",
+   "wind",
+   "press"
+  ],
+  "entry": "the fold opens on the day lead: masthead furniture over the lead photograph, headline and deck, one action; below, hairline-ruled story rows",
+  "fingerprint": "Hanging|Single column|Hairline|Solid|Tightly cropped to the grid|None",
+  "sections": [
+   "Hero broadsheet lead",
+   "Latest with Most read beside it",
+   "Feature spread",
+   "Across the sections",
+   "The morning briefing",
+   "Statement footer"
+  ],
+  "signature": "the masthead furniture, CYBEREXPLORES between double rules over the day lead",
+  "waived": [
+   "49b: a real headline phrase that cannot shorten, two lines at most"
+  ],
+  "prompt": "cyberexplores technology news publication",
+  "date": "2026-11-28"
+ }
+]
